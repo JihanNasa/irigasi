@@ -1,0 +1,70 @@
+create excel file
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+<?php
+
+include 'PHPExcel/PHPExcel.php';
+include 'PHPExcel/PHPExcel/Writer/Excel2007.php';
+
+$objPHPExcel = new PHPExcel();
+
+
+$objPHPExcel->setActiveSheetIndex(0);
+$objPHPExcel->getActiveSheet()->SetCellValue('A1', 'Hello');
+$objPHPExcel->getActiveSheet()->SetCellValue('B1', 'Trudeau');
+$objPHPExcel->getActiveSheet()->SetCellValue('C1', 'Fernandes');
+
+$objWriter = new PHPExcel_Writer_Excel2007($objPHPExcel);
+$objWriter->save(str_replace('.php', '.xlsx', __FILE__));
+
+echo " Click here for gerate xlsx file <a href='test.xlsx'>clicking me</a>";
+?>
+
+modify excel file
+~~~~~~~~~~~~~~~~~~~~
+<?php
+error_reporting(E_ALL);
+date_default_timezone_set('Europe/London');
+require_once '../Classes/PHPExcel/IOFactory.php';
+require_once '../Classes/PHPExcel.php';
+
+$excel2 = PHPExcel_IOFactory::createReader('Excel2007');
+$excel2 = $excel2->load('nTest.xlsx'); // Empty Sheet
+$excel2->setActiveSheetIndex(0);
+$excel2->getActiveSheet()->setCellValue('C6', '4')
+    ->setCellValue('C7', '5')
+    ->setCellValue('C8', '6')       
+    ->setCellValue('C9', '7');
+
+$excel2->setActiveSheetIndex(1);
+$excel2->getActiveSheet()->setCellValue('A7', '4')
+    ->setCellValue('C7', '5');
+$objWriter = PHPExcel_IOFactory::createWriter($excel2, 'Excel2007');
+$objWriter->save('Nimit New.xlsx');
+?>
+
+
+download as excel file
+~~~~~~~~~~~~~~~~~~~~~~~~
+// set header information to force download
+header('Content-type: application/vnd.ms-excel');
+header('Content-Disposition: attachment; filename="' . $fileName . '"');
+// Instantiate a Writer to create an OfficeOpenXML Excel .xlsx file        
+// Write the Excel file to filename some_excel_file.xlsx in the current directory                
+$objWriter = new PHPExcel_Writer_Excel2007($objPHPExcel); 
+// Write the Excel file to filename some_excel_file.xlsx in the current directory
+$objWriter->save('php://output');
+
+insert image
+~~~~~~~~~~~~~~~~~~~~~
+$objDrawing = new PHPExcel_Worksheet_Drawing();
+$objDrawing->setName('test_img');
+$objDrawing->setDescription('test_img');
+$objDrawing->setPath('../images/logo.png');
+$objDrawing->setCoordinates('A1');                      
+//setOffsetX works properly
+$objDrawing->setOffsetX(5); 
+$objDrawing->setOffsetY(5);                
+//set width, height
+$objDrawing->setWidth(100); 
+$objDrawing->setHeight(35); 
+$objDrawing->setWorksheet($objPHPExcel->getActiveSheet());

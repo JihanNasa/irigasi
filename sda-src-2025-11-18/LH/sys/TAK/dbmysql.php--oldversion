@@ -1,0 +1,481 @@
+<?php
+/*
+ db.php
+Berisi kumpulan fungsi-fungsi untuk mengurusi DATABASE
+*/
+include_once __DIR__.'/config.php';
+include_once __DIR__.'/functions.php';
+
+class CMyDB
+{
+    public $link;
+    // public $e;
+
+    public function open($server = DB_SERVER, $database = DB_NAME, $user = DB_USER, $password = DB_USER_PWD, $port = DB_SERVER_PORT)
+    {
+        if ($this->link) {
+            return;
+        }
+        $this->link = @mysqli_connect($server, $user, $password, null, $port);
+        if (!$this->link) {
+            //~ $e->throwAppError("Mysql server tak dapat dihubungi!");
+            dieMessage('Error: Mysql server tak dapat dihubungi!');
+        }
+        if (!@mysqli_select_db($this->link, $database)) {
+            mysqli_close($this->link);
+            $this->link = false;
+            // $this->e->throwAppError("Database tak dapat dibuka!");
+            dieMessage('Error: Database tak dapat dibuka!');
+        }
+        $this->command("SET time_zone='+07:00'");
+
+        $this->create_tables('table_params.php');
+        //
+        // if there is table_params.php on app/sys
+        if (is_app_file('sys/table_params.php')) {
+            $this->create_tables(app_file('sys/table_params.php'));
+        }
+    }
+
+    // eof DbOpen
+    //
+    public function close()
+    {
+        if ($this->link) {
+            mysqli_close($this->link);
+        }
+    }
+
+    // eof DbOpen
+
+    /**
+     * ini adalah untuk query yang tidak menghasilkan res mis. update, delete, ...
+     *
+     * @param string $query
+     *
+     * @return null
+     */
+    public function command($query)
+    {
+        if (empty($this->link)) {
+            $this->open();
+        }
+        $result = mysqli_query($this->link, $query);
+        if ($result) {
+            // return true if noresult
+            if (true === $result) {
+                return;
+            }
+            // clear the result, if there is
+            if (mysqli_num_rows($result)) {
+                while (mysqli_fetch_row($result)) {}
+            }
+
+            return;
+        }
+
+        if (LDEBUG) {
+            $erno = mysqli_errno($this->link);
+            $err = mysqli_error($this->link);
+            dieMessage("Error: [{$erno}] -- {$err}\nQuery:\n{$query}\n");
+        } else {
+            dieMessage('Error: Query error!');
+        }
+    }
+
+    /**
+     * ini adalah untuk query yang menghasilkan res, mis. select, show, explain ...
+     *
+     * @param string $query
+     *
+     * @return CMyRes
+     */
+    public function query($query)
+    {
+        if (empty($this->link)) {
+            $this->open();
+        }
+        $res = new CMyRes(mysqli_query($this->link, $query));
+        if ($res->res) {
+            return $res;
+        }
+        if (LDEBUG) {
+            $erno = mysqli_errno($this->link);
+            $err = mysqli_error($this->link);
+            dieMessage("Error: [{$erno}] -- {$err}\nQuery:\n{$query}\n");
+        } else {
+            dieMessage('Error: Query error!');
+        }
+    }
+
+    /**
+     * Query per halaman.<br />
+     * Ujilah retvalnya, jika $res->numRows() > $rowperpage berarti masih ada halaman berikutnya.
+     *
+     * @param string $query      tidak boleh mengandung `limit`
+     * @param int    $page       1 indexed, halaman yang ingin diquery
+     * @param int    $rowperpage jumlah row per halaman
+     *
+     * @return CMyRes
+     */
+    public function queryPage($query, $page, $rowperpage)
+    {
+        if (empty($this->link)) {
+            $this->open();
+        }
+        $limitfrom = ($page - 1) * $rowperpage;
+
+        return $this->query($query.' limit '.$limitfrom.', '.($rowperpage + 1));
+    }
+
+    /**
+     * query yang menghasilkan hanya satu row.
+     *
+     * @param string $query
+     *
+     * @return array numerical of strings that corresponds to the fetched row or null if failed
+     */
+    public function queryRow($query)
+    {
+        if (empty($this->link)) {
+            $this->open();
+        }
+
+        return $this->query($query)->fetchRowValue();
+    }
+
+    /**
+     * Get number of affected rows in previous MySQL operation.
+     *
+     * @return int the number of affected rows on success, and -1 if the last query failed.
+     */
+    public function affectedRows()
+    {
+        return mysqli_affected_rows($this->link);
+    }
+
+    /**
+     * Escapes special characters in a string for use in an SQL statement (already quoted).
+     *
+     * @param string $string
+     *
+     * @return string the escaped string, or false on error.
+     */
+    public function escapeStr($string)
+    {
+        return isset($string) ? ('' == $string ? '""' : '"'.mysqli_real_escape_string($this->link, $string).'"') : 'null';
+    }
+
+    /**
+     * Get number of modified rows in previous MySQL operation.
+     *
+     * @return int the number of modified rows on success, and -1 if the last query failed.
+     */
+    public function modifiedRows()
+    {
+        // kiriman dari: bdobrica at gmail dot com (24-Apr-2006 08:18)
+        $a_rows = mysqli_affected_rows($this->link);
+        $info_str = mysqli_info($this->link);
+        $r_matched = [];
+        ereg('Rows matched: ([0-9]*)', $info_str, $r_matched);
+
+        return ($a_rows < 1) ? ($r_matched[1] ? (int) $r_matched[1] : 0) : $a_rows;
+    }
+
+    /**
+     * Get the ID generated in the last query.
+     *
+     * @return int The ID generated for an AUTO_INCREMENT column by the previous query on success, 0 if the previous query does not generate an AUTO_INCREMENT value, or false if no MySQL connection was established.
+     */
+    public function insertId()
+    {
+        return mysqli_insert_id($this->link);
+    }
+
+    /**
+     * Returns the numerical value of the error message from previous MySQL operation.
+     *
+     * @return int the error number from the last MySQL function, or 0 (zero) if no error occurred.
+     */
+    public function errno()
+    {
+        return mysqli_errno($this->link);
+    }
+
+    public function is_table($name)
+    {
+        if (empty($this->link)) {
+            $this->open();
+        }
+        $result = mysqli_query($this->link, "show tables like '{$name}'");
+
+        return 0 != mysqli_num_rows($result);
+    }
+
+    public function create_table($name, $create_params, $insert_params = null, $comment = '')
+    {
+        if ($this->is_table($name)) {
+            return;
+        }
+        $query = "CREATE TABLE `{$name}` ({$create_params})"
+            ." COMMENT='{$comment}'"
+            ." COLLATE='utf8_general_ci'"
+            .' ENGINE=InnoDB';
+        $this->command($query);
+        if (!empty($insert_params)) {
+            $this->command("INSERT INTO `{$name}` ".$insert_params);
+        }
+    }
+
+    public function stmt_prepare($query)
+    {
+        $link_stmt = mysqli_stmt_init($this->link);
+        if (mysqli_stmt_prepare($link_stmt, $query)) {
+            return $link_stmt;
+        }
+        if (LDEBUG) {
+            $erno = mysqli_stmt_errno($link_stmt);
+            $err = mysqli_stmt_error($link_stmt);
+            dieMessage("Error: [{$erno}] -- {$err}\nQuery:\n{$query}\n");
+        } else {
+            dieMessage('Error: Query error!');
+        }
+    }
+
+    public function stmt_error($link_stmt)
+    {
+        if (LDEBUG) {
+            $erno = mysqli_stmt_errno($link_stmt);
+            $err = mysqli_stmt_error($link_stmt);
+            dieMessage("Error: [{$erno}] -- {$err}\n");
+        } else {
+            dieMessage('Error: stmt error!');
+        }
+    }
+
+    public function stmt_param_types($table, $fields)
+    {
+        $tbfields = $this->query('select '.implode(',', $fields)." from {$table} limit 0")->fetchFields();
+        $result = '';
+        foreach ($tbfields as $field) {
+            switch ($field->type) {
+                case MYSQLI_TYPE_DECIMAL:
+                case MYSQLI_TYPE_DOUBLE:
+                case MYSQLI_TYPE_FLOAT:
+                    $result .= 'd';
+
+                    break;
+                case MYSQLI_TYPE_TINY:
+                case MYSQLI_TYPE_SHORT:
+                case MYSQLI_TYPE_LONG:
+                case MYSQLI_TYPE_LONGLONG:
+                case MYSQLI_TYPE_INT24:
+                    $result .= 'i';
+
+                    break;
+                default:
+                    $result .= 's';
+            }
+        }
+
+        return $result;
+    }
+
+    public function stmt_prepare_insert($table, $fields)
+    {
+        $vs = substr(str_repeat(',?', count($fields)), 1);
+        $fs = implode(', ', $fields);
+        $result = "insert into {$table} ({$fs}) values ({$vs})";
+
+        return $this->stmt_prepare($result);
+    }
+
+    /**
+     * create prepared statement for update.
+     *
+     * @param string $table
+     * @param array  $fields of string, LAST item is primary key
+     * @param int    $limit
+     *
+     * @return object linkstmt
+     */
+    public function stmt_prepare_update($table, $fields, $limit = null)
+    {
+        $l = count($fields) - 1;
+        $fvs = implode('=?, ', array_slice($fields, 0, $l)).'=?';
+        $result = "update {$table} set {$fvs} where ".$fields[$l].'=?'.(empty($limit) ? '' : ' limit '.$limit);
+
+        return $this->stmt_prepare($result);
+    }
+
+    private function create_tables($filetable)
+    {
+        include $filetable;
+        /** @var \ArrayObject $table_params */
+        if (!isset($table_params)) {
+            return;
+        }
+        foreach ($table_params as $table => $params) {
+            if (is_array($params)) {
+                $this->create_table($table, $params[0], $params[1]);
+            } else {
+                $this->create_table($table, $params);
+            }
+        }
+    }
+} // eoc CMyDB
+
+class CMyRes
+{
+    public $res;
+    public $fields;
+
+    public function __construct($myres)
+    {
+        $this->res = $myres;
+        if ($myres) {
+            $this->fields = $this->fetchFields();
+        }
+    }
+
+    /**
+     * Get number of rows in result.
+     *
+     * @return int The number of rows in a result set on success&return.falseforfailure;
+     */
+    public function numRows()
+    {
+        return mysqli_num_rows($this->res);
+    }
+
+    public function fetchRowValue()
+    {
+        $row = $this->fetchRow();
+        if ($row == null) return null;
+        $i = 0;
+        $rv = array();
+        foreach ($row as $d) {
+            if (null == $d) {
+                $rv[] = null;
+            } else {
+                switch ($this->fields[$i]->type) {
+                        case MYSQLI_TYPE_DECIMAL:
+                        case MYSQLI_TYPE_DOUBLE:
+                        case MYSQLI_TYPE_FLOAT:
+                            $rv[] = (float) $d;
+
+                            break;
+                        case MYSQLI_TYPE_TINY:
+                        case MYSQLI_TYPE_SHORT:
+                        case MYSQLI_TYPE_LONG:
+                        case MYSQLI_TYPE_LONGLONG:
+                        case MYSQLI_TYPE_INT24:
+                            $rv[] = (int) $d;
+
+                            break;
+                        default:
+                            $rv[] = $d;
+                    }
+            }
+            ++$i;
+        }
+        return $rv;
+    }
+
+    /**
+     * Get a result row as an enumerated array.
+     *
+     * @return array an numerical array of strings that corresponds to the fetched row, or false if there are no more rows.
+     */
+    public function fetchRow()
+    {
+        return mysqli_fetch_row($this->res);
+    }
+
+    /**
+     * Fetch a result row as an associative array.<br />
+     * Columns are returned into the array having the fieldname as the array index.
+     *
+     * @return array an array of strings that corresponds to the fetched row, or false if there are no more rows.
+     */
+    public function fetchArray()
+    {
+        return mysqli_fetch_assoc($this->res);
+    }
+
+    public function isValid()
+    {
+        return $this->res;
+    }
+
+    public function fetchFields()
+    {
+        return mysqli_fetch_fields($this->res);
+    }
+
+    /**
+     * Fetch result rows into JSON array of strings.
+     * format result:
+     * {
+     *     'count' : number of records,
+     *     'fields': [array string of field-names],
+     *     'values': [array of [array string of values]]
+     * }.
+     *
+     * NOTE:
+     * This is FAST conversion on server-side,
+     * but need conversion of string values to real type values on CLIENT-side .
+     *
+     * @return array
+     */
+    public function fetchDataStr()
+    {
+        if (!$this->res) {
+            return null;
+        }
+        $data = [];
+        $data['count'] = mysqli_num_rows($this->res);
+        foreach ($this->fields as $f) {
+            $data['fields'][] = $f->name;
+        }
+        $data['values'] = [];
+        while (null != ($row = mysqli_fetch_row($this->res))) {
+            $data['values'][] = $row;
+        }
+
+        return $data;
+    }
+
+    /**
+     * Fetch result rows into JSON array.
+     * format result:
+     * {
+     *     'count' : number of records,
+     *     'fields': [array string of field-names],
+     *     'values': [array of [array of values]]
+     * }.
+     *
+     * WARNING:
+     * Use this for small-number of records only (about 1000 ?),
+     * or it will take long-time to finish.
+     *
+     * @return array
+     */
+    public function fetchDataValue()
+    {
+        if (!$this->res) {
+            return null;
+        }
+        $data = [];
+        $data['count'] = mysqli_num_rows($this->res);
+        foreach ($this->fields as $f) {
+            $data['fields'][] = $f->name;
+        }
+        $data['values'] = [];
+        while (null != ($row = $this->fetchRowValue())) {
+            $data['values'][] = $row;
+        }
+
+        return $data;
+    }
+} // eoc CMyRes

@@ -1,0 +1,13 @@
+# gunakan versi 39 untuk .woff
+# gunakan versi 75 untuk .woff2
+# untuk melihat browser yang support woff, link:
+#     https://developer.mozilla.org/en-US/docs/Web/Guide/WOFF
+
+untuk mendownlod, gunakan script berikut:
+
+VERWOFF=39
+VERWOFF2=75
+VER=$VERWOFF
+httrack -F "Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:${VER}.0) Gecko/20100101 Firefox/${VER}.0" \
+    --ext-depth=100 \
+    https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i
