@@ -31,7 +31,7 @@
 				<tr id="<?= $row['id_masa'] ?>">
 					<td><?= $this->seqno++ ?></td>
 					<td><a href="edit/?id=<?= $row['id_masa'].'&'.current_url_link() ?>"
-						class="btn btn-link p-0"><?= $row['periode_tahun'].'/'.($row['periode_tahun']+1) ?></a></td>
+						class="btn btn-link p-0"><?= $row['periode_tahun'].'/'.($row['periode_tahun'] + 1) ?></a></td>
 					<td><?= $row['nama_irigasi'] ?></td>
 					<td><?= $row['mt1'] ?></td>
 					<td><?= $row['mt2'] ?></td>

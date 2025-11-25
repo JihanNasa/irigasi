@@ -1,4 +1,5 @@
 <?php
+
 $sitepaths = array();
 $sitepaths[] = 'user/profile';
 $sitepaths[] = 'user/login';

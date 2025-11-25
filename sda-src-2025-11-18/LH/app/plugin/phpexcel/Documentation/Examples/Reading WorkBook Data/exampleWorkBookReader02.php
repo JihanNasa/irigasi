@@ -41,8 +41,8 @@ echo '<hr />';
 $customPropertyList = $objPHPExcel->getProperties()->getCustomProperties();
 
 echo '<b>Custom Property names: </b><br />';
-foreach($customPropertyList as $customPropertyName) {
-	echo $customPropertyName,'<br />';
+foreach ($customPropertyList as $customPropertyName) {
+    echo $customPropertyName,'<br />';
 }
 
 

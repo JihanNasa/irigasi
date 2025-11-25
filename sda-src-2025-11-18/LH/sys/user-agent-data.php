@@ -12,7 +12,7 @@
 */
 
 /** @var \ArrayObject $platforms */
-$platforms = array (
+$platforms = array(
 'windows nt 6.0'	=> 'Windows Longhorn',
 'windows nt 5.2'	=> 'Windows 2003',
 'windows nt 5.0'	=> 'Windows 2000',
@@ -30,20 +30,20 @@ $platforms = array (
 'ppc mac'			=> 'Power PC Mac',
 'freebsd'			=> 'FreeBSD',
 'ppc'				=> 'Macintosh',
-		'linux'				=> 'Linux',
-		'debian'			=> 'Debian',
-		'sunos'				=> 'Sun Solaris',
-		'beos'				=> 'BeOS',
-		'apachebench'		=> 'ApacheBench',
-		'aix'				=> 'AIX',
-		'irix'				=> 'Irix',
-		'osf'				=> 'DEC OLH',
-		'hp-ux'				=> 'HP-UX',
-		'netbsd'			=> 'NetBSD',
-		'bsdi'				=> 'BSDi',
-		'openbsd'			=> 'OpenBSD',
-		'gnu'				=> 'GNU/Linux',
-		'unix'				=> 'Unknown Unix OS'
+        'linux'				=> 'Linux',
+        'debian'			=> 'Debian',
+        'sunos'				=> 'Sun Solaris',
+        'beos'				=> 'BeOS',
+        'apachebench'		=> 'ApacheBench',
+        'aix'				=> 'AIX',
+        'irix'				=> 'Irix',
+        'osf'				=> 'DEC OLH',
+        'hp-ux'				=> 'HP-UX',
+        'netbsd'			=> 'NetBSD',
+        'bsdi'				=> 'BSDi',
+        'openbsd'			=> 'OpenBSD',
+        'gnu'				=> 'GNU/Linux',
+        'unix'				=> 'Unknown Unix OS'
 );
 
 

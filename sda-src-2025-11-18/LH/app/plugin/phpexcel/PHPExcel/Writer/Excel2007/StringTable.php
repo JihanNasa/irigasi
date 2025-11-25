@@ -60,13 +60,13 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
                     $cellValue !== '' &&
                     !isset($aFlippedStringTable[$cellValue]) &&
                     ($cell->getDataType() == PHPExcel_Cell_DataType::TYPE_STRING || $cell->getDataType() == PHPExcel_Cell_DataType::TYPE_STRING2 || $cell->getDataType() == PHPExcel_Cell_DataType::TYPE_NULL)) {
-                        $aStringTable[] = $cellValue;
-                        $aFlippedStringTable[$cellValue] = true;
+                    $aStringTable[] = $cellValue;
+                    $aFlippedStringTable[$cellValue] = true;
                 } elseif ($cellValue instanceof PHPExcel_RichText &&
                           ($cellValue !== null) &&
                           !isset($aFlippedStringTable[$cellValue->getHashCode()])) {
-                                $aStringTable[] = $cellValue;
-                                $aFlippedStringTable[$cellValue->getHashCode()] = true;
+                    $aStringTable[] = $cellValue;
+                    $aFlippedStringTable[$cellValue->getHashCode()] = true;
                 }
             }
 
@@ -137,12 +137,12 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @param     string                        $prefix            Optional Namespace prefix
      * @throws     PHPExcel_Writer_Exception
      */
-    public function writeRichText(PHPExcel_Shared_XMLWriter $objWriter = null, PHPExcel_RichText $pRichText = null, $prefix = null)
+    public function writeRichText(?PHPExcel_Shared_XMLWriter $objWriter = null, ?PHPExcel_RichText $pRichText = null, $prefix = null)
     {
         if ($prefix !== null) {
             $prefix .= ':';
         }
-            
+
         // Loop through rich text elements
         $elements = $pRichText->getRichTextElements();
         foreach ($elements as $element) {
@@ -221,7 +221,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
      * @param     string                        $prefix            Optional Namespace prefix
      * @throws     PHPExcel_Writer_Exception
      */
-    public function writeRichTextForCharts(PHPExcel_Shared_XMLWriter $objWriter = null, $pRichText = null, $prefix = null)
+    public function writeRichTextForCharts(?PHPExcel_Shared_XMLWriter $objWriter = null, $pRichText = null, $prefix = null)
     {
         if (!$pRichText instanceof PHPExcel_RichText) {
             $textRun = $pRichText;
@@ -232,7 +232,7 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
         if ($prefix !== null) {
             $prefix .= ':';
         }
-            
+
         // Loop through rich text elements
         $elements = $pRichText->getRichTextElements();
         foreach ($elements as $element) {
@@ -262,25 +262,25 @@ class PHPExcel_Writer_Excel2007_StringTable extends PHPExcel_Writer_Excel2007_Wr
 
             // rFont
             $objWriter->startElement($prefix.'latin');
-                $objWriter->writeAttribute('typeface', $element->getFont()->getName());
+            $objWriter->writeAttribute('typeface', $element->getFont()->getName());
             $objWriter->endElement();
 
-                // Superscript / subscript
-//                    if ($element->getFont()->getSuperScript() || $element->getFont()->getSubScript()) {
-//                        $objWriter->startElement($prefix.'vertAlign');
-//                        if ($element->getFont()->getSuperScript()) {
-//                            $objWriter->writeAttribute('val', 'superscript');
-//                        } elseif ($element->getFont()->getSubScript()) {
-//                            $objWriter->writeAttribute('val', 'subscript');
-//                        }
-//                        $objWriter->endElement();
-//                    }
-//
+            // Superscript / subscript
+            //                    if ($element->getFont()->getSuperScript() || $element->getFont()->getSubScript()) {
+            //                        $objWriter->startElement($prefix.'vertAlign');
+            //                        if ($element->getFont()->getSuperScript()) {
+            //                            $objWriter->writeAttribute('val', 'superscript');
+            //                        } elseif ($element->getFont()->getSubScript()) {
+            //                            $objWriter->writeAttribute('val', 'subscript');
+            //                        }
+            //                        $objWriter->endElement();
+            //                    }
+            //
             $objWriter->endElement();
 
             // t
             $objWriter->startElement($prefix.'t');
-//                    $objWriter->writeAttribute('xml:space', 'preserve');    //    Excel2010 accepts, Excel2007 complains
+            //                    $objWriter->writeAttribute('xml:space', 'preserve');    //    Excel2010 accepts, Excel2007 complains
             $objWriter->writeRawData(PHPExcel_Shared_String::ControlCharacterPHP2OOXML($element->getText()));
             $objWriter->endElement();
 

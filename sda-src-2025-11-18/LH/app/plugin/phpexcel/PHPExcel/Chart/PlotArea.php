@@ -44,7 +44,7 @@ class PHPExcel_Chart_PlotArea
     /**
      * Create a new PHPExcel_Chart_PlotArea
      */
-    public function __construct(PHPExcel_Chart_Layout $layout = null, $plotSeries = array())
+    public function __construct(?PHPExcel_Chart_Layout $layout = null, $plotSeries = array())
     {
         $this->layout = $layout;
         $this->plotSeries = $plotSeries;
@@ -113,7 +113,7 @@ class PHPExcel_Chart_PlotArea
     public function setPlotSeries($plotSeries = array())
     {
         $this->plotSeries = $plotSeries;
-        
+
         return $this;
     }
 

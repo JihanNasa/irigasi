@@ -33,7 +33,7 @@
 					<td><?= $row['group_name']." ".$row['nama_ws'] ?></td>
 					<td><?= $row['member_name'] ?></td>
 					<td><?= $row['member_jabatan'] ?></td>
-					<td><?= $row['user_active']==1 ? 'Ya': 'Tidak' ?></td>
+					<td><?= $row['user_active'] == 1 ? 'Ya' : 'Tidak' ?></td>
 				</tr>
 				<?php } ?>
 			</tbody>

@@ -22,9 +22,11 @@
                      <?= $fe->label('col-sm-4 col-form-label') ?>
                      <div class="col-sm-8">
                         <select <?= $fe->select() ?> class="form-control select2">
-                           <?php if (($fo = $fe->options()) != null) { for ($i = 0; $i < $fo->count(); $i++ ) { ?>
+                           <?php if (($fo = $fe->options()) != null) {
+                               for ($i = 0; $i < $fo->count(); $i++) { ?>
                               <option value='<?= $fo->getKey($i) ?>' <?= ($fo->getKey($i) == $fe->value()) ? "selected='selected'" : "" ?>><?= $fo->getValue($i) ?></option>
-                           <?php } } ?>
+                           <?php }
+                               } ?>
                         </select>
                         <?= $fe->error() ?>
                      </div>

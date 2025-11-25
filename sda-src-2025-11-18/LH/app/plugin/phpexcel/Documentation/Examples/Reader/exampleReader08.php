@@ -34,9 +34,9 @@ $inputFileType = 'Excel5';
 $inputFileName = __DIR__.'/sampleData/example1.xls';
 $sheetnames = array('Data Sheet #1','Data Sheet #3');
 
-echo 'Loading file ',pathinfo($inputFileName,PATHINFO_BASENAME),' using IOFactory with a defined reader type of ',$inputFileType,'<br />';
+echo 'Loading file ',pathinfo($inputFileName, PATHINFO_BASENAME),' using IOFactory with a defined reader type of ',$inputFileType,'<br />';
 $objReader = PHPExcel_IOFactory::createReader($inputFileType);
-echo 'Loading Sheet',((count($sheetnames) == 1) ? '' : 's'),' "',implode('" and "',$sheetnames),'" only<br />';
+echo 'Loading Sheet',((count($sheetnames) == 1) ? '' : 's'),' "',implode('" and "', $sheetnames),'" only<br />';
 $objReader->setLoadSheetsOnly($sheetnames);
 $objPHPExcel = $objReader->load($inputFileName);
 
@@ -45,8 +45,8 @@ echo '<hr />';
 
 echo $objPHPExcel->getSheetCount(),' worksheet',(($objPHPExcel->getSheetCount() == 1) ? '' : 's'),' loaded<br /><br />';
 $loadedSheetNames = $objPHPExcel->getSheetNames();
-foreach($loadedSheetNames as $sheetIndex => $loadedSheetName) {
-	echo $sheetIndex,' -> ',$loadedSheetName,'<br />';
+foreach ($loadedSheetNames as $sheetIndex => $loadedSheetName) {
+    echo $sheetIndex,' -> ',$loadedSheetName,'<br />';
 }
 
 

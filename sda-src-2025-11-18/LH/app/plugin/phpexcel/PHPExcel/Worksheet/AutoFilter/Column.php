@@ -27,14 +27,14 @@
  */
 class PHPExcel_Worksheet_AutoFilter_Column
 {
-    const AUTOFILTER_FILTERTYPE_FILTER         = 'filters';
-    const AUTOFILTER_FILTERTYPE_CUSTOMFILTER   = 'customFilters';
+    public const AUTOFILTER_FILTERTYPE_FILTER         = 'filters';
+    public const AUTOFILTER_FILTERTYPE_CUSTOMFILTER   = 'customFilters';
     //    Supports no more than 2 rules, with an And/Or join criteria
     //        if more than 1 rule is defined
-    const AUTOFILTER_FILTERTYPE_DYNAMICFILTER  = 'dynamicFilter';
+    public const AUTOFILTER_FILTERTYPE_DYNAMICFILTER  = 'dynamicFilter';
     //    Even though the filter rule is constant, the filtered data can vary
     //        e.g. filtered by date = TODAY
-    const AUTOFILTER_FILTERTYPE_TOPTENFILTER   = 'top10';
+    public const AUTOFILTER_FILTERTYPE_TOPTENFILTER   = 'top10';
 
     /**
      * Types of autofilter rules
@@ -53,8 +53,8 @@ class PHPExcel_Worksheet_AutoFilter_Column
     );
 
     /* Multiple Rule Connections */
-    const AUTOFILTER_COLUMN_JOIN_AND = 'and';
-    const AUTOFILTER_COLUMN_JOIN_OR  = 'or';
+    public const AUTOFILTER_COLUMN_JOIN_AND = 'and';
+    public const AUTOFILTER_COLUMN_JOIN_OR  = 'or';
 
     /**
      * Join options for autofilter rules
@@ -120,7 +120,7 @@ class PHPExcel_Worksheet_AutoFilter_Column
      *    @param    string                           $pColumn        Column (e.g. A)
      *    @param    PHPExcel_Worksheet_AutoFilter  $pParent        Autofilter for this column
      */
-    public function __construct($pColumn, PHPExcel_Worksheet_AutoFilter $pParent = null)
+    public function __construct($pColumn, ?PHPExcel_Worksheet_AutoFilter $pParent = null)
     {
         $this->columnIndex = $pColumn;
         $this->parent = $pParent;
@@ -172,7 +172,7 @@ class PHPExcel_Worksheet_AutoFilter_Column
      * @param PHPExcel_Worksheet_AutoFilter
      * @return PHPExcel_Worksheet_AutoFilter_Column
      */
-    public function setParent(PHPExcel_Worksheet_AutoFilter $pParent = null)
+    public function setParent(?PHPExcel_Worksheet_AutoFilter $pParent = null)
     {
         $this->parent = $pParent;
 

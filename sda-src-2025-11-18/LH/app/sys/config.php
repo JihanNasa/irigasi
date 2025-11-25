@@ -1,23 +1,24 @@
 <?php
-define ("APPID", 'dpsda');
+
+define("APPID", 'dpsda');
 // define("LDEBUG", false);
-define("LDEBUG",$_SERVER["SERVER_NAME"] == "localhost");
+define("LDEBUG", $_SERVER["SERVER_NAME"] == "localhost");
 //define("LDEBUG", true);
 // konfigurasi untuk database
 switch ($_SERVER['SERVER_NAME']) {
-	default:
-	case 'localhost':
-		define("DB_SERVER", 'localhost');    // server mysql
-		define("DB_NAME", 'db_sda');
-		define("DB_USER", 'nsdadb');                // nama login-user ke mysql
-		define("DB_USER_PWD", $_SERVER["SERVER_NAME"] == "localhost"? 'dbsdan':'dbsdan');            // password
-		break;
-	case 'sampling.karsabuanalestari.com':
-		define("DB_SERVER", 'localhost');    // server mysql
-		define("DB_NAME", 'u3862852_sampling');
-		define("DB_USER", 'u3862852_sampling');                // nama login-user ke mysql
-		define("DB_USER_PWD", 'sampling');            // password
-		break;
+    default:
+    case 'localhost':
+        define("DB_SERVER", 'localhost');    // server mysql
+        define("DB_NAME", 'db_sda');
+        define("DB_USER", 'nsdadb');                // nama login-user ke mysql
+        define("DB_USER_PWD", $_SERVER["SERVER_NAME"] == "localhost" ? 'dbsdan' : 'dbsdan');            // password
+        break;
+    case 'sampling.karsabuanalestari.com':
+        define("DB_SERVER", 'localhost');    // server mysql
+        define("DB_NAME", 'u3862852_sampling');
+        define("DB_USER", 'u3862852_sampling');                // nama login-user ke mysql
+        define("DB_USER_PWD", 'sampling');            // password
+        break;
 
 }
 //

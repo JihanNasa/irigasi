@@ -2,7 +2,6 @@
 
 class CNavSearchPageControl
 {
-
     public $nsc;
 
     public $npc;
@@ -22,4 +21,3 @@ class CNavSearchPageControl
         include app_html_file('controls/nav-search-page');
     }
 }
-

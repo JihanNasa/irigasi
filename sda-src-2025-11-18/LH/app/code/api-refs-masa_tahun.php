@@ -1,17 +1,19 @@
 <?php
 
 
-class api_refs_masa_tahun extends CJsonCode{
+class api_refs_masa_tahun extends CJsonCode
+{
+    private $tb;
 
-	private $tb;
+    public function __construct()
+    {
+        parent::__construct();
+        include_once app_data_file('masa-tanam');
+        $this->tb = new DMasa();
+    }
 
-	function __construct() {
-		parent::__construct();
-		include_once app_data_file('masa-tanam');
-		$this->tb = new DMasa();
-	}
-
-	function data_to_send() {
-	    return $this->tb->get_select_masa_tahun();
-	}
+    public function data_to_send()
+    {
+        return $this->tb->get_select_masa_tahun();
+    }
 }

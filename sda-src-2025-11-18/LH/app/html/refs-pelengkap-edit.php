@@ -39,10 +39,10 @@
                      <div class="col-sm-8">
                         <select <?= $fe->select() ?> class="form-control">
                            <?php if (($fo = $fe->options()) != null) {
-                              for ($i = 0; $i < $fo->count(); $i++) { ?>
+                               for ($i = 0; $i < $fo->count(); $i++) { ?>
                                  <option value='<?= $fo->getKey($i) ?>' <?= ($fo->getKey($i) == $fe->value()) ? "selected='selected'" : "" ?>><?= $fo->getValue($i) ?></option>
                            <?php }
-                           } ?>
+                               } ?>
                         </select>
                         <?= $fe->error() ?>
                      </div>

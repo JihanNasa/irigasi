@@ -1,17 +1,19 @@
 <?php
 
 
-class api_refs_sumber extends CJsonCode{
+class api_refs_sumber extends CJsonCode
+{
+    private $tb;
 
-	private $tb;
+    public function __construct()
+    {
+        parent::__construct();
+        include_once app_data_file('sumber');
+        $this->tb = new DSumber();
+    }
 
-	function __construct() {
-		parent::__construct();
-		include_once app_data_file('sumber');
-		$this->tb = new DSumber();
-	}
-
-	function data_to_send() {
-	   return $this->tb->get_select_sumber_air();
-	}
+    public function data_to_send()
+    {
+        return $this->tb->get_select_sumber_air();
+    }
 }

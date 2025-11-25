@@ -145,7 +145,7 @@ class refs_irigasi_edit extends CHtmlCode
         $ext = pathinfo($tempfile, PATHINFO_EXTENSION);
         $filenew = $this->tb_irigasi->img_full_save_path($id, $klas);
         @unlink(ROOT_DIR.$filenew);
-        $filenew = substr($filenew, 0, strlen($filenew)-3);
+        $filenew = substr($filenew, 0, strlen($filenew) - 3);
         if ($ext == DIrigasi::IMG_PDF) {
             $filenew .= DIrigasi::IMG_PDF;
             rename(ROOT_DIR.$tempfile, ROOT_DIR.$filenew);
@@ -162,7 +162,7 @@ class refs_irigasi_edit extends CHtmlCode
         //    ->toFile(ROOT_DIR . $this->tb_bangunan->img_profile_path($id), DUser::IMG_TYPE);
         unlink(ROOT_DIR . $tempfile);
     }
-   
+
     private function save_picture($id)
     {
         $c = $this->fc;

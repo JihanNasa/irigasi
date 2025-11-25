@@ -213,10 +213,10 @@ class DIrigasi extends DHtmlTable
         return $lastval_id;
     }
 
-    public function img_full_name($id=null, $klas=null)
+    public function img_full_name($id = null, $klas = null)
     {
-        if ($klas==null) {
-            $klas='full';
+        if ($klas == null) {
+            $klas = 'full';
         }
         $pattern = sprintf("%'.08d-{$klas}.", ($id === null ? $this->id : $id));
         foreach (@glob(ROOT_DIR.self::IMG_DIR.'/'.$pattern.self::IMG_PDF) as $filename) {
@@ -225,7 +225,7 @@ class DIrigasi extends DHtmlTable
         return $pattern.self::IMG_EXT;
     }
 
-    public function img_full_path($id=null, $klas=null)
+    public function img_full_path($id = null, $klas = null)
     {
 
         $f = self::IMG_DIR.'/'.$this->img_full_name($id, $klas);
@@ -236,7 +236,7 @@ class DIrigasi extends DHtmlTable
         }
     }
 
-    public function img_full_save_path($id=null, $klas=null)
+    public function img_full_save_path($id = null, $klas = null)
     {
         return self::IMG_DIR.'/'.$this->img_full_name($id, $klas);
     }

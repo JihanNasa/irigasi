@@ -15,9 +15,11 @@
       <li class="nav-item">
         <ol class="breadcrumb">
           <li class="breadcrumb-item active"><a href="<?= (empty(ROOT_SITE) ? "/" : ROOT_SITE) ?>">Home</a></li>
-<?php foreach (explode("/", str_replace("_", " ", SCRIPT_PATH)) as $p) { if ($p != "") {?>
+<?php foreach (explode("/", str_replace("_", " ", SCRIPT_PATH)) as $p) {
+    if ($p != "") {?>
           <li class="breadcrumb-item"><?= ucwords($p) ?></li>
-<?php } } ?>
+<?php }
+    } ?>
         </ol>
     </ul>
 

@@ -1,17 +1,19 @@
 <?php
 
 
-class api_refs_bendung extends CJsonCode{
+class api_refs_bendung extends CJsonCode
+{
+    private $tb;
 
-	private $tb;
+    public function __construct()
+    {
+        parent::__construct();
+        include_once app_data_file('bangunan');
+        $this->tb = new DBangunan();
+    }
 
-	function __construct() {
-		parent::__construct();
-		include_once app_data_file('bangunan');
-		$this->tb = new DBangunan();
-	}
-
-	function data_to_send() {
-	    return $this->tb->get_select_bendung();
-	}
+    public function data_to_send()
+    {
+        return $this->tb->get_select_bendung();
+    }
 }

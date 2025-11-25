@@ -154,7 +154,7 @@
                   <div class="card-body">
 
                      <?php $this->row->seek(0);
-                     while (($r = $this->row->fetchRow()) != null) { ?>
+          while (($r = $this->row->fetchRow()) != null) { ?>
                         <div class="form-group row">
                            <?php $fe = $fc->get_control("luas_" . $r[0]) ?>
                            <?= $fe->label('col-sm-2 col-form-label') ?>
@@ -171,7 +171,8 @@
                                  <?php if ($fe->isEmpty()) { ?>
                                     <option value=''></option>
                                  <?php } ?>
-                                 <?php $fo = $fe->options(); for ($i = 0; $i < $fo->count(); $i++) { ?>
+                                 <?php $fo = $fe->options();
+              for ($i = 0; $i < $fo->count(); $i++) { ?>
                                     <option value='<?= $fo->getKey($i) ?>' <?= $fo->getKey($i) == $fe->value() ? "selected='selected'" : "" ?>><?= $fo->getValue($i) ?></option>
                                  <?php } ?>
                               </select>

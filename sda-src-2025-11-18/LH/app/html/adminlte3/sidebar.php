@@ -65,43 +65,43 @@
                     </a>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSSUMBER ?>" class="nav-link <?= iif(current_url_in(AP_REFSSUMBER), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSSUMBER ?>" class="nav-link <?= iif(current_url_in(AP_REFSSUMBER), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Sumber Air</p>
                           </a>
                        </li>
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSIRIGASI ?>" class="nav-link <?= iif(current_url_in(AP_REFSIRIGASI), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSIRIGASI ?>" class="nav-link <?= iif(current_url_in(AP_REFSIRIGASI), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Daerah Irigasi</p>
                           </a>
                        </li>
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSBENDUNG ?>" class="nav-link <?= iif(current_url_in(AP_REFSBENDUNG), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSBENDUNG ?>" class="nav-link <?= iif(current_url_in(AP_REFSBENDUNG), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Bangunan Utama</p>
                           </a>
                        </li>
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSSALURAN ?>" class="nav-link <?= iif(current_url_in(AP_REFSSALURAN), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSSALURAN ?>" class="nav-link <?= iif(current_url_in(AP_REFSSALURAN), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Saluran</p>
                           </a>
                        </li>
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSKONTROL ?>" class="nav-link <?= iif(current_url_in(AP_REFSKONTROL), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSKONTROL ?>" class="nav-link <?= iif(current_url_in(AP_REFSKONTROL), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Bangunan Pengatur</p>
                           </a>
                        </li>
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REFSPELENGKAP ?>" class="nav-link <?= iif(current_url_in(AP_REFSPELENGKAP), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REFSPELENGKAP ?>" class="nav-link <?= iif(current_url_in(AP_REFSPELENGKAP), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                            <i class="far fa-circle nav-icon"></i>
                            <p>Bangunan Pelengkap</p>
                         </a>
                      </li>
                      <li class="nav-item">
-                        <a href="<?= ROOT_SITE . AP_REFSPETAK ?>" class="nav-link <?= iif(current_url_in(AP_REFSPETAK), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                        <a href="<?= ROOT_SITE . AP_REFSPETAK ?>" class="nav-link <?= iif(current_url_in(AP_REFSPETAK), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                            <i class="far fa-circle nav-icon"></i>
                            <p>Petak Tersier</p>
                         </a>
@@ -192,7 +192,7 @@
                     </a>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO1 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO1), 'active') ?><?= iif($this->g_right(GID_MANTRI),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO1 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO1), 'active') ?><?= iif($this->g_right(GID_MANTRI), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O1</p>
                           </a>
@@ -200,7 +200,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO2 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO2."/"), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO2 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO2."/"), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O2</p>
                           </a>
@@ -208,7 +208,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO3 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO3), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO3 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO3), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O3</p>
                           </a>
@@ -216,7 +216,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO4 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO4), 'active') ?><?= iif($this->g_right(GID_MANTRI),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO4 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO4), 'active') ?><?= iif($this->g_right(GID_MANTRI), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O4</p>
                           </a>
@@ -224,7 +224,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO5 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO5), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO5 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO5), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O5</p>
                           </a>
@@ -232,7 +232,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO6 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO6), 'active') ?><?= iif($this->g_right(GID_MANTRI),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO6 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO6), 'active') ?><?= iif($this->g_right(GID_MANTRI), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O6</p>
                           </a>
@@ -240,7 +240,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO7 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO7), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO7 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO7), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O7</p>
                           </a>
@@ -248,7 +248,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO8 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO8), 'active') ?><?= iif($this->g_right(GID_MANTRI),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO8 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO8), 'active') ?><?= iif($this->g_right(GID_MANTRI), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O8</p>
                           </a>
@@ -256,7 +256,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORTO9 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO9), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORTO9 ?>" class="nav-link <?= iif(current_url_in(AP_REPORTO9), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O9</p>
                           </a>
@@ -264,7 +264,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORT10 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT10), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORT10 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT10), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O10</p>
                           </a>
@@ -272,7 +272,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORT11 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT11), 'active') ?><?= iif($this->g_right(GID_UPTD),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORT11 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT11), 'active') ?><?= iif($this->g_right(GID_UPTD), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O11</p>
                           </a>
@@ -280,7 +280,7 @@
                     </ul>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_REPORT12 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT12), 'active') ?><?= iif($this->g_right(GID_DINAS),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_REPORT12 ?>" class="nav-link <?= iif(current_url_in(AP_REPORT12), 'active') ?><?= iif($this->g_right(GID_DINAS), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>Blanko O12</p>
                           </a>
@@ -299,7 +299,7 @@
                     </a>
                     <ul class="nav nav-treeview">
                        <li class="nav-item">
-                          <a href="<?= ROOT_SITE . AP_USER ?>" class="nav-link <?= iif(current_url_in(AP_USER), 'active') ?><?= iif($this->g_right(GID_SUPER),'', ' disabled') ?>">
+                          <a href="<?= ROOT_SITE . AP_USER ?>" class="nav-link <?= iif(current_url_in(AP_USER), 'active') ?><?= iif($this->g_right(GID_SUPER), '', ' disabled') ?>">
                              <i class="far fa-circle nav-icon"></i>
                              <p>User</p>
                           </a>

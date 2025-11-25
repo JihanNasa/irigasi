@@ -1,13 +1,16 @@
 <?php
-class admin_user_logout extends CHtmlCode {
 
-	function __construct() {
-		parent::__construct('User Logout');
-	}
+class admin_user_logout extends CHtmlCode
+{
+    public function __construct()
+    {
+        parent::__construct('User Logout');
+    }
 
-	function pre_index() {
-		$this->ses->clear_uid();
-		$this->ses->exitMsg('/');
-	}
+    public function pre_index()
+    {
+        $this->ses->clear_uid();
+        $this->ses->exitMsg('/');
+    }
 
 }

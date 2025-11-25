@@ -1,17 +1,19 @@
 <?php
 
 
-class api_refs_kecamatan extends CJsonCode{
+class api_refs_kecamatan extends CJsonCode
+{
+    private $tb;
 
-	private $tb;
+    public function __construct()
+    {
+        parent::__construct();
+        include_once app_data_file('kecamatan');
+        $this->tb = new DKecamatan();
+    }
 
-	function __construct() {
-		parent::__construct();
-		include_once app_data_file('kecamatan');
-		$this->tb = new DKecamatan();
-	}
-
-	function data_to_send() {
-	   return $this->tb->get_kecamatan_kota();
-	}
+    public function data_to_send()
+    {
+        return $this->tb->get_kecamatan_kota();
+    }
 }

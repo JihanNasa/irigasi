@@ -39,7 +39,7 @@
                      <div class='col-sm-8'>
                         <select <?= $fe->select() ?> class="form-control">
                            <?php for ($t = 2024; $t < date("Y") + 2; $t++) { ?>
-                              <option value='<?= $t ?>' <?= $fe->value() == $t ? "selected='selected'" : "" ?>><?= $t."/".($t+1) ?></option>
+                              <option value='<?= $t ?>' <?= $fe->value() == $t ? "selected='selected'" : "" ?>><?= $t."/".($t + 1) ?></option>
                            <?php } ?>
                         </select>
                         <?= $fe->error() ?>

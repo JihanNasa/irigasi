@@ -68,13 +68,13 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
         $zipClass = PHPExcel_Settings::getZipClass();
 
         // Check if zip class exists
-//        if (!class_exists($zipClass, false)) {
-//            throw new PHPExcel_Reader_Exception($zipClass . " library is not enabled");
-//        }
+        //        if (!class_exists($zipClass, false)) {
+        //            throw new PHPExcel_Reader_Exception($zipClass . " library is not enabled");
+        //        }
 
         $mimeType = 'UNKNOWN';
         // Load file
-        $zip = new $zipClass;
+        $zip = new $zipClass();
         if ($zip->open($pFilename) === true) {
             // check if it is an OOXML archive
             $stat = $zip->statName('mimetype');
@@ -119,7 +119,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
 
         $zipClass = PHPExcel_Settings::getZipClass();
 
-        $zip = new $zipClass;
+        $zip = new $zipClass();
         if (!$zip->open($pFilename)) {
             throw new PHPExcel_Reader_Exception("Could not open " . $pFilename . " for reading! Error opening file.");
         }
@@ -173,7 +173,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
 
         $zipClass = PHPExcel_Settings::getZipClass();
 
-        $zip = new $zipClass;
+        $zip = new $zipClass();
         if (!$zip->open($pFilename)) {
             throw new PHPExcel_Reader_Exception("Could not open " . $pFilename . " for reading! Error opening file.");
         }
@@ -193,7 +193,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                     $xml->next();
                 }
             }
-                //    Now read each node until we find our first table:table node
+            //    Now read each node until we find our first table:table node
             while ($xml->read()) {
                 if ($xml->name == 'table:table' && $xml->nodeType == XMLReader::ELEMENT) {
                     $worksheetNames[] = $xml->getAttribute('table:name');
@@ -242,40 +242,40 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                 }
             }
 
-//                foreach ($workbookData->table as $worksheetDataSet) {
-//                    $worksheetData = $worksheetDataSet->children($namespacesContent['table']);
-//                    $worksheetDataAttributes = $worksheetDataSet->attributes($namespacesContent['table']);
-//
-//                    $rowIndex = 0;
-//                    foreach ($worksheetData as $key => $rowData) {
-//                        switch ($key) {
-//                            case 'table-row' :
-//                                $rowDataTableAttributes = $rowData->attributes($namespacesContent['table']);
-//                                $rowRepeats = (isset($rowDataTableAttributes['number-rows-repeated'])) ?
-//                                        $rowDataTableAttributes['number-rows-repeated'] : 1;
-//                                $columnIndex = 0;
-//
-//                                foreach ($rowData as $key => $cellData) {
-//                                    $cellDataTableAttributes = $cellData->attributes($namespacesContent['table']);
-//                                    $colRepeats = (isset($cellDataTableAttributes['number-columns-repeated'])) ?
-//                                        $cellDataTableAttributes['number-columns-repeated'] : 1;
-//                                    $cellDataOfficeAttributes = $cellData->attributes($namespacesContent['office']);
-//                                    if (isset($cellDataOfficeAttributes['value-type'])) {
-//                                        $tmpInfo['lastColumnIndex'] = max($tmpInfo['lastColumnIndex'], $columnIndex + $colRepeats - 1);
-//                                        $tmpInfo['totalRows'] = max($tmpInfo['totalRows'], $rowIndex + $rowRepeats);
-//                                    }
-//                                    $columnIndex += $colRepeats;
-//                                }
-//                                $rowIndex += $rowRepeats;
-//                                break;
-//                        }
-//                    }
-//
-//                    $tmpInfo['lastColumnLetter'] = PHPExcel_Cell::stringFromColumnIndex($tmpInfo['lastColumnIndex']);
-//                    $tmpInfo['totalColumns'] = $tmpInfo['lastColumnIndex'] + 1;
-//
-//                }
-//            }
+            //                foreach ($workbookData->table as $worksheetDataSet) {
+            //                    $worksheetData = $worksheetDataSet->children($namespacesContent['table']);
+            //                    $worksheetDataAttributes = $worksheetDataSet->attributes($namespacesContent['table']);
+            //
+            //                    $rowIndex = 0;
+            //                    foreach ($worksheetData as $key => $rowData) {
+            //                        switch ($key) {
+            //                            case 'table-row' :
+            //                                $rowDataTableAttributes = $rowData->attributes($namespacesContent['table']);
+            //                                $rowRepeats = (isset($rowDataTableAttributes['number-rows-repeated'])) ?
+            //                                        $rowDataTableAttributes['number-rows-repeated'] : 1;
+            //                                $columnIndex = 0;
+            //
+            //                                foreach ($rowData as $key => $cellData) {
+            //                                    $cellDataTableAttributes = $cellData->attributes($namespacesContent['table']);
+            //                                    $colRepeats = (isset($cellDataTableAttributes['number-columns-repeated'])) ?
+            //                                        $cellDataTableAttributes['number-columns-repeated'] : 1;
+            //                                    $cellDataOfficeAttributes = $cellData->attributes($namespacesContent['office']);
+            //                                    if (isset($cellDataOfficeAttributes['value-type'])) {
+            //                                        $tmpInfo['lastColumnIndex'] = max($tmpInfo['lastColumnIndex'], $columnIndex + $colRepeats - 1);
+            //                                        $tmpInfo['totalRows'] = max($tmpInfo['totalRows'], $rowIndex + $rowRepeats);
+            //                                    }
+            //                                    $columnIndex += $colRepeats;
+            //                                }
+            //                                $rowIndex += $rowRepeats;
+            //                                break;
+            //                        }
+            //                    }
+            //
+            //                    $tmpInfo['lastColumnLetter'] = PHPExcel_Cell::stringFromColumnIndex($tmpInfo['lastColumnIndex']);
+            //                    $tmpInfo['totalColumns'] = $tmpInfo['lastColumnIndex'] + 1;
+            //
+            //                }
+            //            }
         }
 
         return $worksheetInfo;
@@ -329,17 +329,17 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
 
         $zipClass = PHPExcel_Settings::getZipClass();
 
-        $zip = new $zipClass;
+        $zip = new $zipClass();
         if (!$zip->open($pFilename)) {
             throw new PHPExcel_Reader_Exception("Could not open " . $pFilename . " for reading! Error opening file.");
         }
 
-//        echo '<h1>Meta Information</h1>';
+        //        echo '<h1>Meta Information</h1>';
         $xml = simplexml_load_string($this->securityScan($zip->getFromName("meta.xml")), 'SimpleXMLElement', PHPExcel_Settings::getLibXmlLoaderOptions());
         $namespacesMeta = $xml->getNamespaces(true);
-//        echo '<pre>';
-//        print_r($namespacesMeta);
-//        echo '</pre><hr />';
+        //        echo '<pre>';
+        //        print_r($namespacesMeta);
+        //        echo '</pre><hr />';
 
         $docProps = $objPHPExcel->getProperties();
         $officeProperty = $xml->children($namespacesMeta['office']);
@@ -420,12 +420,12 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
         }
 
 
-//        echo '<h1>Workbook Content</h1>';
+        //        echo '<h1>Workbook Content</h1>';
         $xml = simplexml_load_string($this->securityScan($zip->getFromName("content.xml")), 'SimpleXMLElement', PHPExcel_Settings::getLibXmlLoaderOptions());
         $namespacesContent = $xml->getNamespaces(true);
-//        echo '<pre>';
-//        print_r($namespacesContent);
-//        echo '</pre><hr />';
+        //        echo '<pre>';
+        //        print_r($namespacesContent);
+        //        echo '</pre><hr />';
 
         $workbook = $xml->children($namespacesContent['office']);
         foreach ($workbook->body->spreadsheet as $workbookData) {
@@ -433,17 +433,17 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
             $worksheetID = 0;
             foreach ($workbookData->table as $worksheetDataSet) {
                 $worksheetData = $worksheetDataSet->children($namespacesContent['table']);
-//                print_r($worksheetData);
-//                echo '<br />';
+                //                print_r($worksheetData);
+                //                echo '<br />';
                 $worksheetDataAttributes = $worksheetDataSet->attributes($namespacesContent['table']);
-//                print_r($worksheetDataAttributes);
-//                echo '<br />';
+                //                print_r($worksheetDataAttributes);
+                //                echo '<br />';
                 if ((isset($this->loadSheetsOnly)) && (isset($worksheetDataAttributes['name'])) &&
                     (!in_array($worksheetDataAttributes['name'], $this->loadSheetsOnly))) {
                     continue;
                 }
 
-//                echo '<h2>Worksheet '.$worksheetDataAttributes['name'].'</h2>';
+                //                echo '<h2>Worksheet '.$worksheetDataAttributes['name'].'</h2>';
                 // Create new Worksheet
                 $objPHPExcel->createSheet();
                 $objPHPExcel->setActiveSheetIndex($worksheetID);
@@ -457,13 +457,14 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
 
                 $rowID = 1;
                 foreach ($worksheetData as $key => $rowData) {
-//                    echo '<b>'.$key.'</b><br />';
+                    //                    echo '<b>'.$key.'</b><br />';
                     switch ($key) {
                         case 'table-header-rows':
                             foreach ($rowData as $key => $cellData) {
                                 $rowData = $cellData;
                                 break;
                             }
+                            // no break
                         case 'table-row':
                             $rowDataTableAttributes = $rowData->attributes($namespacesContent['table']);
                             $rowRepeats = (isset($rowDataTableAttributes['number-rows-repeated'])) ? $rowDataTableAttributes['number-rows-repeated'] : 1;
@@ -475,20 +476,20 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                     }
                                 }
 
-//                                echo '<b>'.$columnID.$rowID.'</b><br />';
+                                //                                echo '<b>'.$columnID.$rowID.'</b><br />';
                                 $cellDataText = (isset($namespacesContent['text'])) ? $cellData->children($namespacesContent['text']) : '';
                                 $cellDataOffice = $cellData->children($namespacesContent['office']);
                                 $cellDataOfficeAttributes = $cellData->attributes($namespacesContent['office']);
                                 $cellDataTableAttributes = $cellData->attributes($namespacesContent['table']);
 
-//                                echo 'Office Attributes: ';
-//                                print_r($cellDataOfficeAttributes);
-//                                echo '<br />Table Attributes: ';
-//                                print_r($cellDataTableAttributes);
-//                                echo '<br />Cell Data Text';
-//                                print_r($cellDataText);
-//                                echo '<br />';
-//
+                                //                                echo 'Office Attributes: ';
+                                //                                print_r($cellDataOfficeAttributes);
+                                //                                echo '<br />Table Attributes: ';
+                                //                                print_r($cellDataTableAttributes);
+                                //                                echo '<br />Cell Data Text';
+                                //                                print_r($cellDataText);
+                                //                                echo '<br />';
+                                //
                                 $type = $formatting = $hyperlink = null;
                                 $hasCalculatedValue = false;
                                 $cellDataFormula = '';
@@ -498,7 +499,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                 }
 
                                 if (isset($cellDataOffice->annotation)) {
-//                                    echo 'Cell has comment<br />';
+                                    //                                    echo 'Cell has comment<br />';
                                     $annotationText = $cellDataOffice->annotation->children($namespacesContent['text']);
                                     $textArray = array();
                                     foreach ($annotationText as $t) {
@@ -511,9 +512,9 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                         }
                                     }
                                     $text = implode("\n", $textArray);
-//                                    echo $text, '<br />';
+                                    //                                    echo $text, '<br />';
                                     $objPHPExcel->getActiveSheet()->getComment($columnID.$rowID)->setText($this->parseRichText($text));
-//                                                                    ->setAuthor( $author )
+                                    //                                                                    ->setAuthor( $author )
                                 }
 
                                 if (isset($cellDataText->p)) {
@@ -537,7 +538,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                     }
                                     $allCellDataText = implode($dataArray, "\n");
 
-//                                    echo 'Value Type is '.$cellDataOfficeAttributes['value-type'].'<br />';
+                                    //                                    echo 'Value Type is '.$cellDataOfficeAttributes['value-type'].'<br />';
                                     switch ($cellDataOfficeAttributes['value-type']) {
                                         case 'string':
                                             $type = PHPExcel_Cell_DataType::TYPE_STRING;
@@ -556,7 +557,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                             $type = PHPExcel_Cell_DataType::TYPE_NUMERIC;
                                             $dataValue = (float) $cellDataOfficeAttributes['value'];
                                             if (floor($dataValue) == $dataValue) {
-                                                $dataValue = (integer) $dataValue;
+                                                $dataValue = (int) $dataValue;
                                             }
                                             $formatting = PHPExcel_Style_NumberFormat::FORMAT_PERCENTAGE_00;
                                             break;
@@ -564,7 +565,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                             $type = PHPExcel_Cell_DataType::TYPE_NUMERIC;
                                             $dataValue = (float) $cellDataOfficeAttributes['value'];
                                             if (floor($dataValue) == $dataValue) {
-                                                $dataValue = (integer) $dataValue;
+                                                $dataValue = (int) $dataValue;
                                             }
                                             $formatting = PHPExcel_Style_NumberFormat::FORMAT_CURRENCY_USD_SIMPLE;
                                             break;
@@ -572,8 +573,8 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                             $type = PHPExcel_Cell_DataType::TYPE_NUMERIC;
                                             $dataValue = (float) $cellDataOfficeAttributes['value'];
                                             if (floor($dataValue) == $dataValue) {
-                                                if ($dataValue == (integer) $dataValue) {
-                                                    $dataValue = (integer) $dataValue;
+                                                if ($dataValue == (int) $dataValue) {
+                                                    $dataValue = (int) $dataValue;
                                                 } else {
                                                     $dataValue = (float) $dataValue;
                                                 }
@@ -597,10 +598,10 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                             $formatting = PHPExcel_Style_NumberFormat::FORMAT_DATE_TIME4;
                                             break;
                                     }
-//                                    echo 'Data value is '.$dataValue.'<br />';
-//                                    if ($hyperlink !== null) {
-//                                        echo 'Hyperlink is '.$hyperlink.'<br />';
-//                                    }
+                                    //                                    echo 'Data value is '.$dataValue.'<br />';
+                                    //                                    if ($hyperlink !== null) {
+                                    //                                        echo 'Hyperlink is '.$hyperlink.'<br />';
+                                    //                                    }
                                 } else {
                                     $type = PHPExcel_Cell_DataType::TYPE_NULL;
                                     $dataValue = null;
@@ -608,8 +609,8 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
 
                                 if ($hasCalculatedValue) {
                                     $type = PHPExcel_Cell_DataType::TYPE_FORMULA;
-//                                    echo 'Formula: ', $cellDataFormula, PHP_EOL;
-                                    $cellDataFormula = substr($cellDataFormula, strpos($cellDataFormula, ':=')+1);
+                                    //                                    echo 'Formula: ', $cellDataFormula, PHP_EOL;
+                                    $cellDataFormula = substr($cellDataFormula, strpos($cellDataFormula, ':=') + 1);
                                     $temp = explode('"', $cellDataFormula);
                                     $tKey = false;
                                     foreach ($temp as &$value) {
@@ -625,7 +626,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                     unset($value);
                                     //    Then rebuild the formula string
                                     $cellDataFormula = implode('"', $temp);
-//                                    echo 'Adjusted Formula: ', $cellDataFormula, PHP_EOL;
+                                    //                                    echo 'Adjusted Formula: ', $cellDataFormula, PHP_EOL;
                                 }
 
                                 $colRepeats = (isset($cellDataTableAttributes['number-columns-repeated'])) ? $cellDataTableAttributes['number-columns-repeated'] : 1;
@@ -639,7 +640,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                                 $rID = $rowID + $rowAdjust;
                                                 $objPHPExcel->getActiveSheet()->getCell($columnID.$rID)->setValueExplicit((($hasCalculatedValue) ? $cellDataFormula : $dataValue), $type);
                                                 if ($hasCalculatedValue) {
-//                                                    echo 'Forumla result is '.$dataValue.'<br />';
+                                                    //                                                    echo 'Forumla result is '.$dataValue.'<br />';
                                                     $objPHPExcel->getActiveSheet()->getCell($columnID.$rID)->setCalculatedValue($dataValue);
                                                 }
                                                 if ($formatting !== null) {
@@ -660,7 +661,7 @@ class PHPExcel_Reader_OOCalc extends PHPExcel_Reader_Abstract implements PHPExce
                                     if (($type !== PHPExcel_Cell_DataType::TYPE_NULL) || (!$this->readDataOnly)) {
                                         $columnTo = $columnID;
                                         if (isset($cellDataTableAttributes['number-columns-spanned'])) {
-                                            $columnTo = PHPExcel_Cell::stringFromColumnIndex(PHPExcel_Cell::columnIndexFromString($columnID) + $cellDataTableAttributes['number-columns-spanned'] -2);
+                                            $columnTo = PHPExcel_Cell::stringFromColumnIndex(PHPExcel_Cell::columnIndexFromString($columnID) + $cellDataTableAttributes['number-columns-spanned'] - 2);
                                         }
                                         $rowTo = $rowID;
                                         if (isset($cellDataTableAttributes['number-rows-spanned'])) {

@@ -26,13 +26,13 @@ set_include_path(get_include_path() . PATH_SEPARATOR . '../../../');
 include 'PHPExcel/IOFactory.php';
 
 $inputFileName = __DIR__.'/sampleData/example1.xlsx';
-echo 'Loading file ',pathinfo($inputFileName,PATHINFO_BASENAME),' using IOFactory to identify the format<br />';
+echo 'Loading file ',pathinfo($inputFileName, PATHINFO_BASENAME),' using IOFactory to identify the format<br />';
 $objPHPExcel = PHPExcel_IOFactory::load($inputFileName);
 
 var_dump($objPHPExcel);
 echo '<hr />';
 
-$sheetData = $objPHPExcel->getActiveSheet()->toArray(null,true,true,true);
+$sheetData = $objPHPExcel->getActiveSheet()->toArray(null, true, true, true);
 var_dump($sheetData);
 
 ini_set("display_errors", true);

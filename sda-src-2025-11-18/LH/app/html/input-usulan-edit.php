@@ -123,7 +123,7 @@
 
       </div>
 
-<?php /* ?>      
+<?php /* ?>
       <?php if ($this->emode == E_MODE_EDIT) { ?>
 
          <div class="row">

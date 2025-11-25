@@ -2,7 +2,6 @@
 
 class CNavPageControl
 {
-
     public $num_rows;
 
     public $rows_per_page;
@@ -12,7 +11,7 @@ class CNavPageControl
     public $url_path;
 
     public $url_query;
-    
+
     public $cur_page;
 
     public $jump_jsfuncname;
@@ -38,12 +37,14 @@ class CNavPageControl
             }
             $this->url_query .= '&' . $n . '=' . $v;
         }
-        if ($no_key)
+        if ($no_key) {
             $this->url_query .= '&p={0}';
+        }
         $this->url_query = substr($this->url_query, 1);
     }
-    
-    public function first_seqno() {
+
+    public function first_seqno()
+    {
         return ($this->cur_page - 1) * $this->rows_per_page + 1;
     }
 
@@ -52,4 +53,3 @@ class CNavPageControl
         include app_html_file('controls/nav-page');
     }
 }
-

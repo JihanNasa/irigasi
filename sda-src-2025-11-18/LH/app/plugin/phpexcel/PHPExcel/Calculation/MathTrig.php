@@ -57,14 +57,14 @@ class PHPExcel_Calculation_MathTrig
             rsort($factorArray);
             return $factorArray;
         } else {
-            return array((integer) $value);
+            return array((int) $value);
         }
     }
 
 
     private static function romanCut($num, $n)
     {
-        return ($num - ($num % $n ) ) / $n;
+        return ($num - ($num % $n)) / $n;
     }
 
 
@@ -141,7 +141,7 @@ class PHPExcel_Calculation_MathTrig
         }
 
         if ((is_numeric($number)) && (is_numeric($significance))) {
-            if (($number == 0.0 ) || ($significance == 0.0)) {
+            if (($number == 0.0) || ($significance == 0.0)) {
                 return 0.0;
             } elseif (self::SIGN($number) == self::SIGN($significance)) {
                 return ceil($number / $significance) * $significance;
@@ -313,7 +313,7 @@ class PHPExcel_Calculation_MathTrig
 
         if ((is_null($significance)) &&
             (PHPExcel_Calculation_Functions::getCompatibilityMode() == PHPExcel_Calculation_Functions::COMPATIBILITY_GNUMERIC)) {
-            $significance = $number/abs($number);
+            $significance = $number / abs($number);
         }
 
         if ((is_numeric($number)) && (is_numeric($significance))) {
@@ -370,7 +370,7 @@ class PHPExcel_Calculation_MathTrig
         }
 
         $mergedArray = $allValuesFactors[0];
-        for ($i=1; $i < $allValuesCount; ++$i) {
+        for ($i = 1; $i < $allValuesCount; ++$i) {
             $mergedArray = array_intersect_key($mergedArray, $allValuesFactors[$i]);
         }
         $mergedArrayValues = count($mergedArray);
@@ -485,7 +485,7 @@ class PHPExcel_Calculation_MathTrig
             }
         }
         foreach ($allPoweredFactors as $allPoweredFactor) {
-            $returnValue *= (integer) $allPoweredFactor;
+            $returnValue *= (int) $allPoweredFactor;
         }
         return $returnValue;
     }
@@ -933,11 +933,11 @@ class PHPExcel_Calculation_MathTrig
     public static function ROMAN($aValue, $style = 0)
     {
         $aValue    = PHPExcel_Calculation_Functions::flattenSingleValue($aValue);
-        $style    = (is_null($style))    ? 0 :    (integer) PHPExcel_Calculation_Functions::flattenSingleValue($style);
+        $style    = (is_null($style)) ? 0 : (int) PHPExcel_Calculation_Functions::flattenSingleValue($style);
         if ((!is_numeric($aValue)) || ($aValue < 0) || ($aValue >= 4000)) {
             return PHPExcel_Calculation_Functions::VALUE();
         }
-        $aValue = (integer) $aValue;
+        $aValue = (int) $aValue;
         if ($aValue == 0) {
             return '';
         }
@@ -1220,24 +1220,25 @@ class PHPExcel_Calculation_MathTrig
     }
 
 
- 	/**
-	 *	SUMIFS
-	 *
-	 *	Counts the number of cells that contain numbers within the list of arguments
-	 *
-	 *	Excel Function:
-	 *		SUMIFS(value1[,value2[, ...]],condition)
-	 *
-	 *	@access	public
-	 *	@category Mathematical and Trigonometric Functions
-	 *	@param	mixed		$arg,...		Data values
-	 *	@param	string		$condition		The criteria that defines which cells will be summed.
-	 *	@return	float
-	 */
-	public static function SUMIFS() {
-		$arrayList = func_get_args();
+    /**
+     *	SUMIFS
+     *
+     *	Counts the number of cells that contain numbers within the list of arguments
+     *
+     *	Excel Function:
+     *		SUMIFS(value1[,value2[, ...]],condition)
+     *
+     *	@access	public
+     *	@category Mathematical and Trigonometric Functions
+     *	@param	mixed		$arg,...		Data values
+     *	@param	string		$condition		The criteria that defines which cells will be summed.
+     *	@return	float
+     */
+    public static function SUMIFS()
+    {
+        $arrayList = func_get_args();
 
-		$sumArgs = PHPExcel_Calculation_Functions::flattenArray(array_shift($arrayList));
+        $sumArgs = PHPExcel_Calculation_Functions::flattenArray(array_shift($arrayList));
 
         while (count($arrayList) > 0) {
             $aArgsArray[] = PHPExcel_Calculation_Functions::flattenArray(array_shift($arrayList));
@@ -1275,9 +1276,9 @@ class PHPExcel_Calculation_MathTrig
             }
         }
 
-		// Return
-		return array_sum($sumArgs);
-	}
+        // Return
+        return array_sum($sumArgs);
+    }
 
 
     /**
@@ -1298,7 +1299,7 @@ class PHPExcel_Calculation_MathTrig
         $wrkArray = PHPExcel_Calculation_Functions::flattenArray(array_shift($arrayList));
         $wrkCellCount = count($wrkArray);
 
-        for ($i=0; $i< $wrkCellCount; ++$i) {
+        for ($i = 0; $i < $wrkCellCount; ++$i) {
             if ((!is_numeric($wrkArray[$i])) || (is_string($wrkArray[$i]))) {
                 $wrkArray[$i] = 0;
             }
@@ -1450,7 +1451,7 @@ class PHPExcel_Calculation_MathTrig
         // Truncate
         $adjust = pow(10, $digits);
 
-        if (($digits > 0) && (rtrim(intval((abs($value) - abs(intval($value))) * $adjust), '0') < $adjust/10)) {
+        if (($digits > 0) && (rtrim(intval((abs($value) - abs(intval($value))) * $adjust), '0') < $adjust / 10)) {
             return $value;
         }
 

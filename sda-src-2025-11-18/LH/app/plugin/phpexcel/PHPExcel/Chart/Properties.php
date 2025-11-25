@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Created by PhpStorm.
  * User: nhw2h8s
@@ -8,28 +9,28 @@
 
 abstract class PHPExcel_Chart_Properties
 {
-    const
+    public const
         EXCEL_COLOR_TYPE_STANDARD = 'prstClr',
         EXCEL_COLOR_TYPE_SCHEME = 'schemeClr',
         EXCEL_COLOR_TYPE_ARGB = 'srgbClr';
 
-    const
+    public const
         AXIS_LABELS_LOW = 'low',
         AXIS_LABELS_HIGH = 'high',
         AXIS_LABELS_NEXT_TO = 'nextTo',
         AXIS_LABELS_NONE = 'none';
 
-    const
+    public const
         TICK_MARK_NONE = 'none',
         TICK_MARK_INSIDE = 'in',
         TICK_MARK_OUTSIDE = 'out',
         TICK_MARK_CROSS = 'cross';
 
-    const
+    public const
         HORIZONTAL_CROSSES_AUTOZERO = 'autoZero',
         HORIZONTAL_CROSSES_MAXIMUM = 'max';
 
-    const
+    public const
         FORMAT_CODE_GENERAL = 'General',
         FORMAT_CODE_NUMBER = '#,##0.00',
         FORMAT_CODE_CURRENCY = '$#,##0.00',
@@ -42,11 +43,11 @@ abstract class PHPExcel_Chart_Properties
         FORMAT_CODE_TEXT = '@',
         FORMAT_CODE_SPECIAL = '00000';
 
-    const
+    public const
         ORIENTATION_NORMAL = 'minMax',
         ORIENTATION_REVERSED = 'maxMin';
 
-    const
+    public const
         LINE_STYLE_COMPOUND_SIMPLE = 'sng',
         LINE_STYLE_COMPOUND_DOUBLE = 'dbl',
         LINE_STYLE_COMPOUND_THICKTHIN = 'thickThin',
@@ -87,7 +88,7 @@ abstract class PHPExcel_Chart_Properties
         LINE_STYLE_ARROW_SIZE_8 = 8,
         LINE_STYLE_ARROW_SIZE_9 = 9;
 
-    const
+    public const
         SHADOW_PRESETS_NOSHADOW = null,
         SHADOW_PRESETS_OUTER_BOTTTOM_RIGHT = 1,
         SHADOW_PRESETS_OUTER_BOTTOM = 2,

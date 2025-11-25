@@ -110,7 +110,8 @@
                   </div>
                   <div class="card-body">
 
-                     <?php while (($r = $this->row->fetchRow()) != null) if ($r[3] <= 5) { ?>
+                     <?php while (($r = $this->row->fetchRow()) != null) {
+                         if ($r[3] <= 5) { ?>
                         <div class="form-group row">
                            <?php $fe = $fc->get_control("satuan_" . $r[0]) ?>
                            <?= $fe->label('col-sm-9 col-form-label') ?>
@@ -119,7 +120,8 @@
                               <?= $fe->error() ?>
                            </div>
                         </div>
-                     <?php } ?>
+                     <?php }
+                         } ?>
 
                   </div>
                </div>

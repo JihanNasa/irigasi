@@ -165,7 +165,7 @@ class PHPExcel
     */
     public function setMacrosCode($MacrosCode = null)
     {
-        $this->macrosCode=$MacrosCode;
+        $this->macrosCode = $MacrosCode;
         $this->setHasMacros(!is_null($MacrosCode));
     }
 
@@ -186,7 +186,7 @@ class PHPExcel
     */
     public function setMacrosCertificate($Certificate = null)
     {
-        $this->macrosCertificate=$Certificate;
+        $this->macrosCertificate = $Certificate;
     }
 
     /**
@@ -215,9 +215,9 @@ class PHPExcel
     */
     public function discardMacros()
     {
-        $this->hasMacros=false;
-        $this->macrosCode=null;
-        $this->macrosCertificate=null;
+        $this->hasMacros = false;
+        $this->macrosCode = null;
+        $this->macrosCertificate = null;
     }
 
     /**
@@ -242,7 +242,7 @@ class PHPExcel
     {
         $ReturnData = null;
         $What = strtolower($What);
-        switch ($What){
+        switch ($What) {
             case 'all':
                 $ReturnData = $this->ribbonXMLData;
                 break;
@@ -286,23 +286,23 @@ class PHPExcel
     {
         $ReturnData = null;
         $What = strtolower($What);
-        switch($What) {
+        switch ($What) {
             case 'all':
                 return $this->ribbonBinObjects;
                 break;
             case 'names':
             case 'data':
                 if (is_array($this->ribbonBinObjects) && array_key_exists($What, $this->ribbonBinObjects)) {
-                    $ReturnData=$this->ribbonBinObjects[$What];
+                    $ReturnData = $this->ribbonBinObjects[$What];
                 }
                 break;
             case 'types':
                 if (is_array($this->ribbonBinObjects) &&
                     array_key_exists('data', $this->ribbonBinObjects) && is_array($this->ribbonBinObjects['data'])) {
-                    $tmpTypes=array_keys($this->ribbonBinObjects['data']);
+                    $tmpTypes = array_keys($this->ribbonBinObjects['data']);
                     $ReturnData = array_unique(array_map(array($this, 'getExtensionOnly'), $tmpTypes));
                 } else {
-                    $ReturnData=array(); // the caller want an array... not null if empty
+                    $ReturnData = array(); // the caller want an array... not null if empty
                 }
                 break;
         }
@@ -358,9 +358,9 @@ class PHPExcel
         return null;
     }
 
-     /**
-     * Create a new PHPExcel with one Worksheet
-     */
+    /**
+    * Create a new PHPExcel with one Worksheet
+    */
     public function __construct()
     {
         $this->uniqueID = uniqid();
@@ -385,8 +385,11 @@ class PHPExcel
         $this->cellXfSupervisor->bindParent($this);
 
         // Create the default style
-        $this->addCellXf(new PHPExcel_Style);
-        $this->addCellStyleXf(new PHPExcel_Style);
+        $this->addCellXf(new PHPExcel_Style());
+        $this->addCellStyleXf(new PHPExcel_Style());
+
+        // luk: tambahan aku untuk mengilangkan warning / deprecated
+        error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING & ~E_DEPRECATED);
     }
 
     /**
@@ -803,7 +806,7 @@ class PHPExcel
      * @param  PHPExcel_Worksheet|null $pSheet Scope. Use null for global scope
      * @return PHPExcel_NamedRange|null
      */
-    public function getNamedRange($namedRange, PHPExcel_Worksheet $pSheet = null)
+    public function getNamedRange($namedRange, ?PHPExcel_Worksheet $pSheet = null)
     {
         $returnValue = null;
 
@@ -829,7 +832,7 @@ class PHPExcel
      * @param  PHPExcel_Worksheet|null  $pSheet  Scope: use null for global scope.
      * @return PHPExcel
      */
-    public function removeNamedRange($namedRange, PHPExcel_Worksheet $pSheet = null)
+    public function removeNamedRange($namedRange, ?PHPExcel_Worksheet $pSheet = null)
     {
         if ($pSheet === null) {
             if (isset($this->namedRanges[$namedRange])) {

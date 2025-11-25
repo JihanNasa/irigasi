@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package JAMA
  */
@@ -26,11 +27,11 @@ if (!defined('PHPEXCEL_ROOT')) {
  */
 class PHPExcel_Shared_JAMA_Matrix
 {
-    const POLYMORPHIC_ARGUMENT_EXCEPTION = "Invalid argument pattern for polymorphic function.";
-    const ARGUMENT_TYPE_EXCEPTION        = "Invalid argument type.";
-    const ARGUMENT_BOUNDS_EXCEPTION      = "Invalid argument range.";
-    const MATRIX_DIMENSION_EXCEPTION     = "Matrix dimensions are not equal.";
-    const ARRAY_LENGTH_EXCEPTION         = "Array length must be a multiple of m.";
+    public const POLYMORPHIC_ARGUMENT_EXCEPTION = "Invalid argument pattern for polymorphic function.";
+    public const ARGUMENT_TYPE_EXCEPTION        = "Invalid argument type.";
+    public const ARGUMENT_BOUNDS_EXCEPTION      = "Invalid argument range.";
+    public const MATRIX_DIMENSION_EXCEPTION     = "Matrix dimensions are not equal.";
+    public const ARRAY_LENGTH_EXCEPTION         = "Array length must be a multiple of m.";
 
     /**
      *    Matrix storage
@@ -74,19 +75,19 @@ class PHPExcel_Shared_JAMA_Matrix
                     $this->n = count($args[0][0]);
                     $this->A = $args[0];
                     break;
-                //Square matrix - n x n
+                    //Square matrix - n x n
                 case 'integer':
                     $this->m = $args[0];
                     $this->n = $args[0];
                     $this->A = array_fill(0, $this->m, array_fill(0, $this->n, 0));
                     break;
-                //Rectangular matrix - m x n
+                    //Rectangular matrix - m x n
                 case 'integer,integer':
                     $this->m = $args[0];
                     $this->n = $args[1];
                     $this->A = array_fill(0, $this->m, array_fill(0, $this->n, 0));
                     break;
-                //Rectangular matrix - m x n initialized from packed array
+                    //Rectangular matrix - m x n initialized from packed array
                 case 'array,integer':
                     $this->m = $args[1];
                     if ($this->m != 0) {
@@ -194,7 +195,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     }
                     return $R;
                     break;
-                //A($i0...$iF; $j0...$jF)
+                    //A($i0...$iF; $j0...$jF)
                 case 'integer,integer,integer,integer':
                     list($i0, $iF, $j0, $jF) = $args;
                     if (($iF > $i0) && ($this->m >= $iF) && ($i0 >= 0)) {
@@ -207,7 +208,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     } else {
                         throw new PHPExcel_Calculation_Exception(self::ARGUMENT_BOUNDS_EXCEPTION);
                     }
-                    $R = new PHPExcel_Shared_JAMA_Matrix($m+1, $n+1);
+                    $R = new PHPExcel_Shared_JAMA_Matrix($m + 1, $n + 1);
                     for ($i = $i0; $i <= $iF; ++$i) {
                         for ($j = $j0; $j <= $jF; ++$j) {
                             $R->set($i - $i0, $j - $j0, $this->A[$i][$j]);
@@ -215,7 +216,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     }
                     return $R;
                     break;
-                //$R = array of row indices; $C = array of column indices
+                    //$R = array of row indices; $C = array of column indices
                 case 'array,array':
                     list($RL, $CL) = $args;
                     if (count($RL) > 0) {
@@ -236,7 +237,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     }
                     return $R;
                     break;
-                //$RL = array of row indices; $CL = array of column indices
+                    //$RL = array of row indices; $CL = array of column indices
                 case 'array,array':
                     list($RL, $CL) = $args;
                     if (count($RL) > 0) {
@@ -257,7 +258,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     }
                     return $R;
                     break;
-                //A($i0...$iF); $CL = array of column indices
+                    //A($i0...$iF); $CL = array of column indices
                 case 'integer,integer,array':
                     list($i0, $iF, $CL) = $args;
                     if (($iF > $i0) && ($this->m >= $iF) && ($i0 >= 0)) {
@@ -278,7 +279,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     }
                     return $R;
                     break;
-                //$RL = array of row indices
+                    //$RL = array of row indices
                 case 'array,integer,integer':
                     list($RL, $j0, $jF) = $args;
                     if (count($RL) > 0) {
@@ -291,7 +292,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     } else {
                         throw new PHPExcel_Calculation_Exception(self::ARGUMENT_BOUNDS_EXCEPTION);
                     }
-                    $R = new PHPExcel_Shared_JAMA_Matrix($m, $n+1);
+                    $R = new PHPExcel_Shared_JAMA_Matrix($m, $n + 1);
                     for ($i = 0; $i < $m; ++$i) {
                         for ($j = $j0; $j <= $jF; ++$j) {
                             $R->set($i, $j - $j0, $this->A[$RL[$i]][$j]);
@@ -1099,6 +1100,7 @@ class PHPExcel_Shared_JAMA_Matrix
                     } else {
                         throw new PHPExcel_Calculation_Exception(self::ARGUMENT_TYPE_EXCEPTION);
                     }
+                    // no break
                 case 'array':
                     $M = new PHPExcel_Shared_JAMA_Matrix($args[0]);
                     break;

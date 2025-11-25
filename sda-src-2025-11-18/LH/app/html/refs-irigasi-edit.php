@@ -55,9 +55,11 @@
                      <?= $fe->label('col-sm-4 col-form-label') ?>
                      <div class="col-sm-8">
                         <select <?= $fe->select() ?> class="form-control select2">
-                           <?php if (($fo = $fe->options()) != null) { for ($i = 0; $i < $fo->count(); $i++ ) { ?>
+                           <?php if (($fo = $fe->options()) != null) {
+                               for ($i = 0; $i < $fo->count(); $i++) { ?>
                               <option value='<?= $fo->getKey($i) ?>' <?= ($fo->getKey($i) == $fe->value()) ? "selected='selected'" : "" ?>><?= $fo->getValue($i) ?></option>
-                           <?php } } ?>
+                           <?php }
+                               } ?>
                         </select>
                         <?= $fe->error() ?>
                      </div>
@@ -76,7 +78,8 @@
                </div>
                <div class="card-body">
                   <div class="form-group">
-                     <?php $fe = $fc->bangunan_picture; $fi = 'fc_pic_'.$fe->id() ?>
+                     <?php $fe = $fc->bangunan_picture;
+   $fi = 'fc_pic_'.$fe->id() ?>
                      <div class="custom-file">
                         <input <?= $fe->file() ?> class="custom-file-input" accept="image/png, image/jpeg" onchange="lh.showFileImg(event,'<?= $fi ?>');">
                         <label class="custom-file-label" for='<?= $fe->id() ?>'>Pilih file</label>
@@ -97,7 +100,8 @@
                </div>
                <div class="card-body">
                   <div class="form-group">
-                     <?php $fe = $fc->skema_jaringan; $fi = 'fc_pic_'.$fe->id() ?>
+                     <?php $fe = $fc->skema_jaringan;
+   $fi = 'fc_pic_'.$fe->id() ?>
                      <div class="custom-file">
                         <input <?= $fe->file() ?> class="custom-file-input" accept="image/png, image/jpeg, application/pdf" onchange="lh.showFileImg(event,'<?= $fi ?>');">
                         <label class="custom-file-label" for='<?= $fe->id() ?>'>Pilih file</label>
@@ -118,7 +122,8 @@
                </div>
                <div class="card-body">
                   <div class="form-group">
-                     <?php $fe = $fc->skema_bangunan; $fi = 'fc_pic_'.$fe->id() ?>
+                     <?php $fe = $fc->skema_bangunan;
+   $fi = 'fc_pic_'.$fe->id() ?>
                      <div class="custom-file">
                         <input <?= $fe->file() ?> class="custom-file-input" accept="image/png, image/jpeg, application/pdf" onchange="lh.showFileImg(event,'<?= $fi ?>');">
                         <label class="custom-file-label" for='<?= $fe->id() ?>'>Pilih file</label>

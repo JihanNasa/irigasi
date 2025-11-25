@@ -1,17 +1,19 @@
 <?php
 
 
-class api_refs_saluran extends CJsonCode{
+class api_refs_saluran extends CJsonCode
+{
+    private $tb;
 
-	private $tb;
+    public function __construct()
+    {
+        parent::__construct();
+        include_once app_data_file('saluran');
+        $this->tb = new DSaluran();
+    }
 
-	function __construct() {
-		parent::__construct();
-		include_once app_data_file('saluran');
-		$this->tb = new DSaluran();
-	}
-
-	function data_to_send() {
-	    return $this->tb->get_select_saluran();
-	}
+    public function data_to_send()
+    {
+        return $this->tb->get_select_saluran();
+    }
 }

@@ -6,7 +6,7 @@ class DSelectOptions extends DTable
     private function query_option(CFormField $control, $sql)
     {
         $id = $control->value();
-        if ($id == 0) {
+        if ($id == "" || $id == 0) {
             return;
         }
         $result = $this->db->query($sql, ["id" => $id], 'id');
